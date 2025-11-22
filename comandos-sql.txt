@@ -1,0 +1,31 @@
+create table author(
+	id uuid not null primary key,
+	name varchar(100) not null,
+	birth_date date not null,
+	nationality varchar(50) not null,
+	register_date timestamp,
+	update_date timestamp,
+	id_user uuid
+)
+
+create table book(
+	id uuid not null primary key,
+	isbn varchar(20) not null unique,
+	title varchar(150) not null,
+	publication_date date not null,
+	genre varchar(30) not null,
+	price numeric(18, 2) not null,
+	author_id uuid not null references author(id),
+	register_date timestamp,
+    update_date timestamp,
+    id_user uuid,
+	constraint chk_genre check (genre in ('FICTION', 'FANTASY', 'MISTERY', 'ROMANCE', 'BIOGRAPHY', 'SCIENCE'))
+);
+
+SELECT * FROM author;
+SELECT * FROM book;
+
+
+drop table book;
+drop table author;
+

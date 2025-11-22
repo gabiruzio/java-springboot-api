@@ -1,0 +1,23 @@
+# criar network pro pgadmin4 conseguir acessar o psotgres
+docker network create library-network
+docker network ls
+
+# banco postgress 16.3
+docker run --name librarydb -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres -e POSTGRES_DB=library -p 5432:5432 postgres:16.3
+docker run --name librarydb -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres -e POSTGRES_DB=library -p 5432:5432 --network library-network postgres:16.3
+
+# pgadmin4 8.9
+docker run --name pgadmin4 -p 15432:80 -e PGADMIN_DEFAULT_EMAIL=admin@admin.com -e PGADMIN_DEFAULT_PASSWORD=admin dpage/pgadmin4:8.9
+docker run --name pgadmin4 -p 15432:80 -e PGADMIN_DEFAULT_EMAIL=admin@admin.com -e PGADMIN_DEFAULT_PASSWORD=admin --network=library-network dpage/pgadmin4:8.9
+
+
+# mostrar os processos
+docker ps
+
+# mostra todos os processos, até os mortos
+docker ps -a
+
+# começar um processo
+docker start NAME
+
+docker logs NAME
