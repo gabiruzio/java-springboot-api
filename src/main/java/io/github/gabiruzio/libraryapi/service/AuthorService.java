@@ -3,8 +3,10 @@ package io.github.gabiruzio.libraryapi.service;
 import io.github.gabiruzio.libraryapi.controller.AuthorController;
 import io.github.gabiruzio.libraryapi.exceptions.OperationNotAllowedException;
 import io.github.gabiruzio.libraryapi.model.Author;
+import io.github.gabiruzio.libraryapi.model.User;
 import io.github.gabiruzio.libraryapi.repository.AuthorRepository;
 import io.github.gabiruzio.libraryapi.repository.BookRepository;
+import io.github.gabiruzio.libraryapi.security.SecurityService;
 import io.github.gabiruzio.libraryapi.validator.AuthorValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Example;
@@ -23,9 +25,12 @@ public class AuthorService {
     private final AuthorRepository repository;
     private final AuthorValidator validator;
     private final BookRepository bookRepository;
+    private final SecurityService securityService;
 
     public Author save(Author author) {
         validator.validate(author);
+        User user = securityService.getLoggedUser();
+        author.setUser(user);
         return repository.save(author);
     }
 

@@ -53,6 +53,7 @@ public class Book implements Serializable {
     @Column(name = "update_date")
     private LocalDateTime updateDate;
 
-    @Column(name = "id_user")
-    private UUID userId;
+    @ManyToOne
+    @JoinColumn(name = "id_user")
+    private User user;
 }

@@ -49,8 +49,9 @@ public class Author implements Serializable {
     @Column(name = "update_date")
     private LocalDateTime updateDate;
 
-    @Column(name = "id_user")
-    private UUID userId;
+    @ManyToOne
+    @JoinColumn(name = "id_user")
+    private User user;
 
     @Deprecated
     public Author() {}

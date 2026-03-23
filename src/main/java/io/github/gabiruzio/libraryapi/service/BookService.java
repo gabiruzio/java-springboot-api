@@ -2,8 +2,10 @@ package io.github.gabiruzio.libraryapi.service;
 
 import io.github.gabiruzio.libraryapi.model.Book;
 import io.github.gabiruzio.libraryapi.model.BookGenre;
+import io.github.gabiruzio.libraryapi.model.User;
 import io.github.gabiruzio.libraryapi.repository.BookRepository;
 import io.github.gabiruzio.libraryapi.repository.specification.BookSpecifications;
+import io.github.gabiruzio.libraryapi.security.SecurityService;
 import io.github.gabiruzio.libraryapi.validator.BookValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -22,9 +24,12 @@ public class BookService {
 
     private final BookRepository repository;
     private final BookValidator validator;
+    private final SecurityService securityService;
 
     public Book save(Book book) {
         validator.validate(book);
+        User user = securityService.getLoggedUser();
+        book.setUser(user);
         return repository.save(book);
     }
 

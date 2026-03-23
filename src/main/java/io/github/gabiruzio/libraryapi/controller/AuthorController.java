@@ -6,10 +6,16 @@ import io.github.gabiruzio.libraryapi.controller.mappers.AuthorMapper;
 import io.github.gabiruzio.libraryapi.exceptions.DuplicatedRegisterException;
 import io.github.gabiruzio.libraryapi.exceptions.OperationNotAllowedException;
 import io.github.gabiruzio.libraryapi.model.Author;
+import io.github.gabiruzio.libraryapi.model.User;
+import io.github.gabiruzio.libraryapi.security.SecurityService;
 import io.github.gabiruzio.libraryapi.service.AuthorService;
+import io.github.gabiruzio.libraryapi.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -28,7 +34,9 @@ public class AuthorController implements GenericController {
     private final AuthorMapper mapper;
 
     @RequestMapping(method = RequestMethod.POST)
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<Void> save(@RequestBody @Valid AuthorDTO authorDTO) {
+
         Author author = mapper.toEntty(authorDTO);//authorDTO.toAuthor();
         service.save(author);
 
@@ -38,6 +46,7 @@ public class AuthorController implements GenericController {
     }
 
     @RequestMapping(method = RequestMethod.GET, path = "{id}")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<AuthorDTO> get(@PathVariable("id") String id) {
         UUID uuid = UUID.fromString(id);
 
@@ -50,6 +59,7 @@ public class AuthorController implements GenericController {
     }
 
     @RequestMapping(method = RequestMethod.DELETE, path = "{id}")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable("id") String id) {
         UUID uuid = UUID.fromString(id);
         Optional<Author> opAuthor = service.findById(uuid);
@@ -61,6 +71,7 @@ public class AuthorController implements GenericController {
     }
 
     @RequestMapping(method = RequestMethod.GET)
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<List<AuthorDTO>> search(
             @RequestParam(value = "name", required = false) String name,
             @RequestParam(value = "nationality", required = false) String nationality) {
@@ -72,6 +83,7 @@ public class AuthorController implements GenericController {
     }
 
     @RequestMapping(method = RequestMethod.PUT, path = "{id}")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
     public ResponseEntity<Void> update(@PathVariable("id") String id, @RequestBody AuthorDTO authorDTO) {
         UUID uuid = UUID.fromString(id);
         Optional<Author> opAuthor = service.findById(uuid);

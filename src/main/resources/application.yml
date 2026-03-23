@@ -14,3 +14,10 @@ spring:
     properties:
       hibernate:
         format_sql: true
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${JAVA_LIBRARYAPI_GOOGLE_CLIENT_ID}
+            client-secret: ${JAVA_LIBRARYAPI_GOOGLE_CLIENT_SECRET}

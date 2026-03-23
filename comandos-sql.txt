@@ -22,6 +22,23 @@ create table book(
 	constraint chk_genre check (genre in ('FICTION', 'FANTASY', 'MISTERY', 'ROMANCE', 'BIOGRAPHY', 'SCIENCE'))
 );
 
+create table users (
+    id uuid not null primary key,
+    login varchar(20) not null unique,
+    password varchar(300) not null,
+    email varchar(150) not null,
+    roles varchar[]
+);
+
+create table client(
+	id uuid not null primary key,
+	client_id varchar(150) not null,
+	client_secret varchar(400) not null,
+	redirect_uri varchar(200) not null,
+	scope varchar(50)
+);
+
+
 SELECT * FROM author;
 SELECT * FROM book;
 
